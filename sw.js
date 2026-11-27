@@ -1,4 +1,4 @@
-const V="aria-0e8f959922",F=["./", "index.html", "manifest.webmanifest", "jsqr.js", "qr.html", "icon-180.png", "icon-192.png", "icon-512.png", "maskable-512.png"];
+const V="aria-9646b4753c",F=["./", "index.html", "manifest.webmanifest", "jsqr.js", "qr.html", "icon-180.png", "icon-192.png", "icon-512.png", "maskable-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("aria-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* réseau d'abord (3 s maximum), copie locale sinon */
